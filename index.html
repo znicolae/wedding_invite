@@ -802,6 +802,13 @@ function renderAdultNames() {
 adultsSelect.addEventListener('change', renderAdultNames);
 renderAdultNames();
 
+function getAttendanceDevice() {
+  const mobile = navigator.userAgentData?.mobile
+    || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)
+    || (/Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  return mobile ? 'mobile' : 'pc';
+}
+
 attendanceForm.addEventListener('submit', async event => {
   event.preventDefault();
   if (attendanceSubmitting) return;
@@ -819,7 +826,8 @@ attendanceForm.addEventListener('submit', async event => {
     kids: Number(document.getElementById('kid-count').value),
     names: inputs.map(input => input.value.trim()),
     note: document.getElementById('attendance-note').value.trim(),
-    language: document.documentElement.lang
+    language: document.documentElement.lang,
+    device: getAttendanceDevice()
   };
   // Reuse the ID if a response was saved but its acknowledgement was lost.
   const fingerprint = JSON.stringify(payload);
