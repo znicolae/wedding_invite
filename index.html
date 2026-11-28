@@ -470,6 +470,19 @@ html.gallery-viewing{overflow:hidden}
 .gallery-viewer button{background:#fbf7edf2;color:var(--plum);border-color:var(--line);box-shadow:0 2px 8px #51336114}
 .viewer-counter{left:50%;width:auto;transform:translateX(-50%);padding:6px 12px;border-radius:5px;background:#fbf7edf2;color:var(--plum)}
 .gallery-viewer .viewer-image{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+
+.gallery-viewer .viewer-image{
+  width:auto;
+  height:auto;
+  max-width:100%;
+  max-height:calc(100dvh - 112px);
+  min-width:0;
+  justify-self:center;
+  align-self:center;
+  border:clamp(8px,1.2vw,16px) solid #F9F2E8;
+  border-radius:5px;
+  box-shadow:0 8px 28px #5133612b;
+}
 </style></head>
 <body>
 <audio id="envelope-voice" src="assets/voice-original-final.mp3" preload="auto"></audio>
