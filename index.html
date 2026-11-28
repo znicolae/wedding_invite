@@ -597,7 +597,7 @@ footer{padding-top:60px}
       <button class="button decline-button" type="submit" name="response" value="declined" formnovalidate><span data-ro="Din păcate, nu pot participa">Unfortunately, I can't attend</span></button>
     </div>
   </fieldset>
-  <p class="attendance-preview" data-ro="Trimiterea răspunsurilor către tabel va fi conectată în curând.">Spreadsheet delivery will be connected soon.</p>
+  
   <p id="attendance-error" role="alert" hidden><span data-ro="Răspunsul nu a putut fi trimis. Vă rugăm să încercați din nou.">Your response could not be sent. Please try again.</span></p>
 </form></div></div></section>
 <footer><div class="footer-script" data-ro="Vă așteptăm cu drag">We cannot wait to see you</div><div class="footer-names">Nicolae &amp; Iana</div><div class="footer-small" data-ro="12 iunie 2027 · Green Village, Republica Moldova">12 June 2027 · Green Village, Republic of Moldova</div></footer>
@@ -760,8 +760,7 @@ galleryDialog.addEventListener('close', () => {
 });
 
 
-// Set this to a submission service when spreadsheet delivery is connected.
-const attendanceEndpoint = '';
+const attendanceEndpoint = 'https://script.google.com/macros/s/AKfycbyY4pCA8u8Y35KC0D5Il1KoDAeFSA7jl5LWkg1uCYNpB56-X5jXXtOzZ9RwuXd8ZIaXvA/exec';
 const attendanceForm = document.getElementById('attendance-form');
 const adultsSelect = document.getElementById('adult-count');
 const namesContainer = document.getElementById('adult-names');
@@ -769,6 +768,7 @@ const attendanceThanks = document.querySelector('.attendance-thanks');
 const attendanceError = document.getElementById('attendance-error');
 const savedAdultNames = [];
 let attendanceSubmitting = false;
+let pendingAttendanceSubmission;
 
 function updatePersonLabels() {
   const romanian = document.documentElement.lang === 'ro';
@@ -821,18 +821,39 @@ attendanceForm.addEventListener('submit', async event => {
     note: document.getElementById('attendance-note').value.trim(),
     language: document.documentElement.lang
   };
+  // Reuse the ID if a response was saved but its acknowledgement was lost.
+  const fingerprint = JSON.stringify(payload);
+  if (!pendingAttendanceSubmission || pendingAttendanceSubmission.fingerprint !== fingerprint) {
+    const submissionId = globalThis.crypto?.randomUUID?.()
+      || 'rsvp-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
+    pendingAttendanceSubmission = { fingerprint, submissionId };
+  }
+  payload.submissionId = pendingAttendanceSubmission.submissionId;
   attendanceError.hidden = true;
   attendanceSubmitting = true;
+  attendanceForm.setAttribute('aria-busy', 'true');
   attendanceForm.querySelector('fieldset').disabled = true;
   try {
-    if (attendanceEndpoint) {
+    const controller = new AbortController();
+    const deadline = window.setTimeout(() => controller.abort(), 30000);
+    try {
       const result = await fetch(attendanceEndpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
+        // A simple POST avoids an unsupported Apps Script preflight request.
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+        credentials: 'omit',
+        body: JSON.stringify(payload),
+        signal: controller.signal
       });
       if (!result.ok) throw new Error('Attendance submission failed');
+      const acknowledgement = await result.json();
+      if (acknowledgement.ok !== true || acknowledgement.submissionId !== payload.submissionId) {
+        throw new Error('Attendance save was not confirmed');
+      }
+    } finally {
+      window.clearTimeout(deadline);
     }
+    pendingAttendanceSubmission = null;
     attendanceThanks.showModal();
     attendanceForm.reset();
     savedAdultNames.length = 0;
@@ -844,6 +865,7 @@ attendanceForm.addEventListener('submit', async event => {
     attendanceError.hidden = false;
   } finally {
     attendanceSubmitting = false;
+    attendanceForm.removeAttribute('aria-busy');
     attendanceForm.querySelector('fieldset').disabled = false;
   }
 });
