@@ -502,6 +502,14 @@ html.gallery-viewing{overflow:hidden}
 .thanks-close{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:transparent;color:var(--plum);font-size:28px;cursor:pointer}
 @keyframes attendance-thanks-in{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.attendance-thanks[open]{animation:none}}
+
+section{padding-top:79.5px}
+footer{padding-top:60px}
+.footer-script{padding-top:0;margin-top:0}
+@media(max-width:800px){
+  section{padding-top:55px}
+  footer{padding-top:40px}
+}
 </style></head>
 <body>
 <audio id="envelope-voice" src="assets/voice-original-final.mp3" preload="auto"></audio>
@@ -575,7 +583,7 @@ html.gallery-viewing{overflow:hidden}
 <figure class="gallery-shot"><button class="gallery-open" type="button" aria-label="Open photo 9" data-ro-label="Deschide fotografia 9"><img src="assets/gallery_image9.jpg" width="1066" height="1600" alt="A memory from our life together, photo 9" loading="lazy" decoding="async"></button></figure>
 <figure class="gallery-shot"><button class="gallery-open" type="button" aria-label="Open photo 10" data-ro-label="Deschide fotografia 10"><img src="assets/gallery_image10.jpg" width="900" height="1600" alt="Our marriage proposal at sunset" loading="lazy" decoding="async"></button></figure>
 </div></div></section>
-<section class="rsvp" id="rsvp"><div class="wrap"><div class="rsvp-box"><div class="script" data-ro="Vă rugăm să răspundeți">Kindly reply</div><h2 data-ro="Veți fi alături de noi?">Will you join us?</h2><p data-ro="Spuneți-ne dacă ne veți fi alături, câte persoane vor participa și dacă aveți cerințe alimentare.">Let us know whether you can join us, how many guests will attend and any dietary requirements.</p>
+<section class="rsvp" id="rsvp"><div class="wrap"><div class="rsvp-box"><div class="script" data-ro="Vă rugăm să răspundeți">Kindly reply</div><h2 data-ro="Veți fi alături de noi?">Will you join us?</h2><p data-ro="Spuneți-ne dacă ne veți fi alături si câte persoane vor participa.">Let us know whether you can join us and how many guests will attend.</p>
 <form id="attendance-form">
   <fieldset class="attendance-fields">
     <div class="attendance-counts">
@@ -826,6 +834,12 @@ attendanceForm.addEventListener('submit', async event => {
       if (!result.ok) throw new Error('Attendance submission failed');
     }
     attendanceThanks.showModal();
+    attendanceForm.reset();
+    savedAdultNames.length = 0;
+    for (const input of namesContainer.querySelectorAll('input')) {
+      input.setCustomValidity('');
+    }
+    renderAdultNames();
   } catch {
     attendanceError.hidden = false;
   } finally {
