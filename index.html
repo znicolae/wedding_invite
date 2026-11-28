@@ -483,6 +483,33 @@ html.gallery-viewing{overflow:hidden}
   border-radius:5px;
   box-shadow:0 8px 28px #5133612b;
 }
+
+.attendance-fields{border:0;padding:0;margin:32px 0 0;text-align:left;min-width:0}
+.attendance-counts{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.attendance-fields label{display:block;margin-bottom:20px;font-size:13px;line-height:1.5;color:var(--plum)}
+.attendance-fields label>span{display:block;margin-bottom:8px}
+.attendance-fields input,.attendance-fields select,.attendance-fields textarea{width:100%;min-width:0;min-height:46px;padding:12px;border:1px solid var(--line);border-radius:5px;background:#fffaf3;color:var(--ink);font:400 16px/1.5 "DM Sans",sans-serif}
+.attendance-fields textarea{resize:vertical}
+.attendance-fields :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.attendance-actions{display:grid;gap:12px}
+.attendance-actions .button{margin:0;min-height:48px;cursor:pointer;font-family:inherit;line-height:1.6}
+.attendance-actions .decline-button{background:transparent;color:var(--plum)}
+.rsvp .attendance-preview{font-size:11px;margin-top:18px}
+.attendance-thanks{position:fixed;max-width:min(420px,calc(100vw - 40px));padding:52px 32px 36px;border:1px solid var(--gold);border-radius:10px;background:var(--ivory);color:var(--plum);text-align:center;box-shadow:0 18px 65px #51336133}
+.attendance-thanks[open]{animation:attendance-thanks-in .3s ease-out}
+.attendance-thanks::backdrop{background:#34273866}
+.attendance-thanks p{line-height:1.7}
+.thanks-close{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:transparent;color:var(--plum);font-size:28px;cursor:pointer}
+@keyframes attendance-thanks-in{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.attendance-thanks[open]{animation:none}}
+
+section{padding-top:79.5px}
+footer{padding-top:60px}
+.footer-script{padding-top:0;margin-top:0}
+@media(max-width:800px){
+  section{padding-top:55px}
+  footer{padding-top:40px}
+}
 </style></head>
 <body>
 <audio id="envelope-voice" src="assets/voice-original-final.mp3" preload="auto"></audio>
@@ -556,7 +583,23 @@ html.gallery-viewing{overflow:hidden}
 <figure class="gallery-shot"><button class="gallery-open" type="button" aria-label="Open photo 9" data-ro-label="Deschide fotografia 9"><img src="assets/gallery_image9.jpg" width="1066" height="1600" alt="A memory from our life together, photo 9" loading="lazy" decoding="async"></button></figure>
 <figure class="gallery-shot"><button class="gallery-open" type="button" aria-label="Open photo 10" data-ro-label="Deschide fotografia 10"><img src="assets/gallery_image10.jpg" width="900" height="1600" alt="Our marriage proposal at sunset" loading="lazy" decoding="async"></button></figure>
 </div></div></section>
-<section class="rsvp" id="rsvp"><div class="wrap"><div class="rsvp-box"><div class="script" data-ro="Vă rugăm să răspundeți">Kindly reply</div><h2 data-ro="Veți fi alături de noi?">Will you join us?</h2><p data-ro="Spuneți-ne dacă ne veți fi alături, câte persoane vor participa și dacă aveți cerințe alimentare.">Let us know whether you can join us, how many guests will attend and any dietary requirements.</p><a id="rsvp-form-link" class="button" target="_blank" rel="noopener" hidden><span data-ro="Confirmă prezența ↗">Confirm attendance ↗</span></a><p id="rsvp-pending" data-ro="Formularul de confirmare va fi disponibil aici în curând.">The attendance form will be available here soon.</p></div></div></section>
+<section class="rsvp" id="rsvp"><div class="wrap"><div class="rsvp-box"><div class="script" data-ro="Vă rugăm să răspundeți">Kindly reply</div><h2 data-ro="Veți fi alături de noi?">Will you join us?</h2><p data-ro="Spuneți-ne dacă ne veți fi alături si câte persoane vor participa.">Let us know whether you can join us and how many guests will attend.</p>
+<form id="attendance-form">
+  <fieldset class="attendance-fields">
+    <div class="attendance-counts">
+      <label for="adult-count"><span data-ro="Adulți">Adults</span><select id="adult-count" name="adults"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option></select></label>
+      <label for="kid-count"><span data-ro="Copii">Kids</span><select id="kid-count" name="kids"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option></select></label>
+    </div>
+    <div id="adult-names"></div>
+    <label for="attendance-note"><span data-ro="Mai doriți să ne spuneți ceva?">Anything else you would like to tell us?</span><textarea id="attendance-note" name="note" rows="4" maxlength="5000"></textarea></label>
+    <div class="attendance-actions">
+      <button class="button" type="submit" name="response" value="attending"><span data-ro="Confirmă prezența">Confirm attendance</span></button>
+      <button class="button decline-button" type="submit" name="response" value="declined" formnovalidate><span data-ro="Din păcate, nu pot participa">Unfortunately, I can't attend</span></button>
+    </div>
+  </fieldset>
+  <p class="attendance-preview" data-ro="Trimiterea răspunsurilor către tabel va fi conectată în curând.">Spreadsheet delivery will be connected soon.</p>
+  <p id="attendance-error" role="alert" hidden><span data-ro="Răspunsul nu a putut fi trimis. Vă rugăm să încercați din nou.">Your response could not be sent. Please try again.</span></p>
+</form></div></div></section>
 <footer><div class="footer-script" data-ro="Vă așteptăm cu drag">We cannot wait to see you</div><div class="footer-names">Nicolae &amp; Iana</div><div class="footer-small" data-ro="12 iunie 2027 · Green Village, Republica Moldova">12 June 2027 · Green Village, Republic of Moldova</div></footer>
 </div>
 
@@ -567,16 +610,13 @@ html.gallery-viewing{overflow:hidden}
   <button class="viewer-next" type="button" aria-label="Next photo" data-ro-label="Fotografia următoare">›</button>
   <p class="viewer-counter" aria-live="polite"></p>
 </dialog>
-<script>
 
-// Add a Google Form responder URL here after linking its responses to your Sheet.
-const rsvpFormUrl = '';
-const rsvpLink = document.getElementById('rsvp-form-link');
-if (rsvpFormUrl) {
-  rsvpLink.href = rsvpFormUrl;
-  rsvpLink.hidden = false;
-  document.getElementById('rsvp-pending').hidden = true;
-}
+<dialog class="attendance-thanks" aria-labelledby="attendance-thanks-title">
+  <button class="thanks-close" type="button" aria-label="Close" data-ro-label="Închide" autofocus>×</button>
+  <div class="script" id="attendance-thanks-title" data-ro="Vă mulțumim!">Thank you!</div>
+  <p data-ro="Vă mulțumim că ne-ați spus planurile voastre.">Thank you for sharing your plans with us.</p>
+</dialog>
+<script>
 
 // Count down to the invitation time in Moldova.
 const weddingDate = Date.parse('2027-06-12T17:30:00+03:00');
@@ -616,6 +656,7 @@ function setLanguage(language) {
   for (const { element, english } of translatedLabels) {
     element.setAttribute('aria-label', romanian ? element.dataset.roLabel : english);
   }
+  updatePersonLabels();
   currentLanguage.textContent = language.toUpperCase();
   languageSummary.setAttribute('aria-label', romanian ? 'Alege limba: Română' : 'Choose language: English');
   for (const button of languageButtons) {
@@ -717,6 +758,99 @@ galleryDialog.addEventListener('close', () => {
   document.documentElement.classList.remove('gallery-viewing');
   galleryOpener?.focus({ preventScroll: true });
 });
+
+
+// Set this to a submission service when spreadsheet delivery is connected.
+const attendanceEndpoint = '';
+const attendanceForm = document.getElementById('attendance-form');
+const adultsSelect = document.getElementById('adult-count');
+const namesContainer = document.getElementById('adult-names');
+const attendanceThanks = document.querySelector('.attendance-thanks');
+const attendanceError = document.getElementById('attendance-error');
+const savedAdultNames = [];
+let attendanceSubmitting = false;
+
+function updatePersonLabels() {
+  const romanian = document.documentElement.lang === 'ro';
+  for (const label of document.querySelectorAll('[data-person-number]')) {
+    label.textContent = (romanian ? 'Persoana ' : 'Person ') + label.dataset.personNumber;
+  }
+}
+function renderAdultNames() {
+  for (const [index, input] of Array.from(namesContainer.querySelectorAll('input')).entries()) {
+    savedAdultNames[index] = input.value;
+  }
+  namesContainer.replaceChildren();
+  for (let index = 0; index < Number(adultsSelect.value); index++) {
+    const label = document.createElement('label');
+    const text = document.createElement('span');
+    text.dataset.personNumber = String(index + 1);
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.name = 'person' + (index + 1);
+    input.id = 'adult-name-' + (index + 1);
+    input.required = true;
+    input.maxLength = 150;
+    input.autocomplete = 'name';
+    input.value = savedAdultNames[index] || '';
+    label.htmlFor = input.id;
+    label.append(text, input);
+    namesContainer.append(label);
+  }
+  updatePersonLabels();
+}
+adultsSelect.addEventListener('change', renderAdultNames);
+renderAdultNames();
+
+attendanceForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (attendanceSubmitting) return;
+  const response = event.submitter?.value || 'attending';
+  const inputs = Array.from(namesContainer.querySelectorAll('input'));
+  // A declined invitation still needs a name to identify the response.
+  const requiredInputs = response === 'declined' ? inputs.slice(0, 1) : inputs;
+  for (const input of requiredInputs) {
+    input.setCustomValidity(input.value.trim() ? '' : (document.documentElement.lang === 'ro' ? 'Introduceți numele.' : 'Please enter a name.'));
+    if (!input.reportValidity()) return;
+  }
+  const payload = {
+    response,
+    adults: Number(adultsSelect.value),
+    kids: Number(document.getElementById('kid-count').value),
+    names: inputs.map(input => input.value.trim()),
+    note: document.getElementById('attendance-note').value.trim(),
+    language: document.documentElement.lang
+  };
+  attendanceError.hidden = true;
+  attendanceSubmitting = true;
+  attendanceForm.querySelector('fieldset').disabled = true;
+  try {
+    if (attendanceEndpoint) {
+      const result = await fetch(attendanceEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!result.ok) throw new Error('Attendance submission failed');
+    }
+    attendanceThanks.showModal();
+    attendanceForm.reset();
+    savedAdultNames.length = 0;
+    for (const input of namesContainer.querySelectorAll('input')) {
+      input.setCustomValidity('');
+    }
+    renderAdultNames();
+  } catch {
+    attendanceError.hidden = false;
+  } finally {
+    attendanceSubmitting = false;
+    attendanceForm.querySelector('fieldset').disabled = false;
+  }
+});
+namesContainer.addEventListener('input', event => {
+  if (event.target instanceof HTMLInputElement) event.target.setCustomValidity('');
+});
+attendanceThanks.querySelector('.thanks-close').addEventListener('click', () => attendanceThanks.close());
 
 const voiceTrack = document.getElementById('envelope-voice');
 const themeTrack = document.getElementById('background-theme');
