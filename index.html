@@ -401,6 +401,40 @@ button,.button,.hero-cta,.language-switcher summary{border-radius:5px}
   object-fit:contain;
 }
 .map-buttons .button span{line-height:1.5}
+
+/* Natural portrait proportions and staggered widths form a photo collage. */
+.gallery-grid{
+  display:block;
+  columns:3;
+  column-gap:20px;
+  margin-top:48px;
+  text-align:left;
+}
+.gallery-shot{
+  display:inline-block;
+  width:100%;
+  margin:0 0 20px;
+  padding:0;
+  break-inside:avoid;
+  vertical-align:top;
+}
+.gallery-shot:nth-child(3n+2){width:90%;margin-inline:5%}
+.gallery-shot img{
+  display:block;
+  width:100%;
+  height:auto;
+  border:5px solid var(--ivory);
+  border-radius:5px;
+  box-shadow:0 5px 18px #5133611f;
+}
+@media(max-width:800px){
+  section.gallery{padding-inline:32px}
+  .gallery-grid{columns:2;column-gap:12px}
+  .gallery-shot{margin-bottom:12px}
+  .gallery-shot:nth-child(3n+2){width:94%;margin-inline:3%}
+  .gallery-shot img{border-width:3px}
+}
+@media(max-width:350px){.gallery-grid{column-gap:8px}}
 </style></head>
 <body>
 <audio id="envelope-voice" src="assets/voice-original-final.mp3" preload="auto"></audio>
@@ -462,7 +496,17 @@ button,.button,.hero-cta,.language-switcher summary{border-radius:5px}
 </div></div></section>
 <section class="countdown-section" id="countdown"><div class="wrap center"><div class="kicker" data-ro="Rezervați data">Save the date</div><h2 data-ro="Numărăm clipele până la nuntă">Counting down to our day</h2><time datetime="2027-06-12"><span data-ro="12 iunie 2027">12 June 2027</span></time><div class="countdown" role="timer"><div><strong id="countdown-days">00</strong><span data-ro="Zile">Days</span></div><div><strong id="countdown-hours">00</strong><span data-ro="Ore">Hours</span></div><div><strong id="countdown-minutes">00</strong><span data-ro="Minute">Minutes</span></div><div><strong id="countdown-seconds">00</strong><span data-ro="Secunde">Seconds</span></div></div><p class="lead" data-ro="Green Village · Republica Moldova">Green Village · Republic of Moldova</p></div></section>
 <section class="good-to-know" id="details"><div class="wrap"><h2 class="center" data-ro="Bine de știut">Good to know</h2><div class="details-grid"><article><div class="kicker" data-ro="Tematică și stil vestimentar">Theme & dress code</div><h3 data-ro="Un strop de romantism Bridgerton">A little Bridgerton romance</h3><p data-ro="Siluete romantice, croieli rafinate și detalii delicate. Inspirați-vă din Bridgerton și interpretați stilul în felul vostru.">Romantic silhouettes, refined tailoring and delicate details. Take inspiration from Bridgerton and make it your own.</p><p data-ro="Ivoarul, rozul pudrat, lilaul, albastrul pastel și auriul antichizat dau tonul sărbătorii noastre.">Ivory, blush, lilac, powder blue and antique gold set the mood for our celebration.</p></article><article><div class="kicker" data-ro="Cadouri">Gifts</div><h3 data-ro="Cărți, vin și amintiri împreună">Books, wine & shared memories</h3><p data-ro="Prezența voastră este darul nostru preferat. Dacă doriți să ne aduceți o mică atenție, ne-ar bucura o carte cu o dedicație sau o sticlă de vin de savurat împreună.">Your presence is our favourite gift. If you would like to bring a little something, we would love a book with a dedication or a bottle of wine to enjoy together.</p><p data-ro="În locul buchetelor, ajutați-ne să umplem biblioteca și să adunăm amintiri în jurul mesei.">In place of bouquets, help us fill our bookshelves and make memories around the table.</p></article></div></div></section>
-<section class="gallery" id="gallery"><div class="wrap center"><div class="kicker" data-ro="Amintiri">Memories</div><h2 data-ro="Galeria noastră">Our gallery</h2><p class="lead" data-ro="O colecție de momente de dinaintea nunții, din ziua ei și de după.">A collection of moments before, during and after the day.</p><div class="gallery-grid"><div class="g" data-ro="FOTOGRAFIE">PHOTO</div><div class="g" data-ro="FOTOGRAFIE">PHOTO</div><div class="g" data-ro="FOTOGRAFIE">PHOTO</div><div class="g" data-ro="FOTOGRAFIE">PHOTO</div><div class="g" data-ro="FOTOGRAFIE">PHOTO</div></div></div></section>
+<section class="gallery" id="gallery"><div class="wrap center"><div class="kicker" data-ro="Amintiri">Memories</div><h2 data-ro="Galeria noastră">Our gallery</h2><p class="lead" data-ro="O colecție de momente de dinaintea nunții, din ziua ei și de după.">A collection of moments before, during and after the day.</p><div class="gallery-grid">
+<figure class="gallery-shot"><img src="assets/gallery_image1.jpg" width="1200" height="1600" alt="A memory from our life together, photo 1" loading="lazy" decoding="async"></figure>
+<figure class="gallery-shot"><img src="assets/gallery_image2.jpg" width="1068" height="1600" alt="A memory from our life together, photo 2" loading="lazy" decoding="async"></figure>
+<figure class="gallery-shot"><img src="assets/gallery_image3.jpg" width="1200" height="1600" alt="A memory from our life together, photo 3" loading="lazy" decoding="async"></figure>
+<figure class="gallery-shot"><img src="assets/gallery_image4.jpg" width="1200" height="1600" alt="A memory from our life together, photo 4" loading="lazy" decoding="async"></figure>
+<figure class="gallery-shot"><img src="assets/gallery_image5.jpg" width="1200" height="1600" alt="A memory from our life together, photo 5" loading="lazy" decoding="async"></figure>
+<figure class="gallery-shot"><img src="assets/gallery_image6.jpg" width="1200" height="1600" alt="A memory from our life together, photo 6" loading="lazy" decoding="async"></figure>
+<figure class="gallery-shot"><img src="assets/gallery_image7.jpg" width="1280" height="1600" alt="A memory from our life together, photo 7" loading="lazy" decoding="async"></figure>
+<figure class="gallery-shot"><img src="assets/gallery_image8.jpg" width="1200" height="1600" alt="A memory from our life together, photo 8" loading="lazy" decoding="async"></figure>
+<figure class="gallery-shot"><img src="assets/gallery_image9.jpg" width="1066" height="1600" alt="A memory from our life together, photo 9" loading="lazy" decoding="async"></figure>
+</div></div></section>
 <section class="rsvp" id="rsvp"><div class="wrap"><div class="rsvp-box"><div class="script" data-ro="Vă rugăm să răspundeți">Kindly reply</div><h2 data-ro="Veți fi alături de noi?">Will you join us?</h2><p data-ro="Spuneți-ne dacă ne veți fi alături, câte persoane vor participa și dacă aveți cerințe alimentare.">Let us know whether you can join us, how many guests will attend and any dietary requirements.</p><a id="rsvp-form-link" class="button" target="_blank" rel="noopener" hidden><span data-ro="Confirmă prezența ↗">Confirm attendance ↗</span></a><p id="rsvp-pending" data-ro="Formularul de confirmare va fi disponibil aici în curând.">The attendance form will be available here soon.</p></div></div></section>
 <footer><div class="footer-script" data-ro="Vă așteptăm cu drag">We cannot wait to see you</div><div class="footer-names">Nicolae &amp; Iana</div><div class="footer-small" data-ro="12 iunie 2027 · Green Village, Republica Moldova">12 June 2027 · Green Village, Republic of Moldova</div></footer>
 </div>
