@@ -566,6 +566,31 @@ footer{padding-top:60px}
 .gallery-video-controls button{font:500 13px "DM Sans";padding:8px 12px;min-height:44px}
 .gallery-video-controls input{flex:1;min-width:0;min-height:44px;accent-color:var(--plum)}
 @media(max-width:800px){.gallery-viewer{padding-bottom:100px}}
+
+section{padding-block:44px}
+footer{padding-top:32px}
+.invitation-top-banner{position:relative;z-index:3;width:100vw;left:50%;transform:translateX(-50%);pointer-events:none}
+.invitation-top-banner img{display:block;width:100%;max-width:1122px;height:auto;margin:auto}
+section.invitation{padding-top:12px}
+.invitation-divider{margin-block:18px}
+.invitation .invitation-names,.invitation .godparent-names{margin-block:14px}
+.invitation-welcome{margin-top:20px}
+.invitation .invitation-facts{margin-block:24px;gap:14px}
+.map-buttons{flex-direction:column;align-items:center;gap:12px;margin-top:20px}
+.map-buttons .button{width:100%;max-width:280px}
+.location .hero-cta{margin-top:18px;min-height:48px;display:inline-flex;align-items:center;justify-content:center}
+.countdown{margin-block:28px}
+.details-grid{margin-top:28px;gap:28px}
+.gallery-grid{margin-top:28px}
+.rsvp-box h2{margin-bottom:24px}
+.rsvp .rsvp-deadline{margin-bottom:28px}
+.accommodation-label{white-space:pre-line}
+.page-scroll-button{position:fixed;z-index:25;right:max(12px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold);background:#F9F2E8f5;color:var(--plum);box-shadow:0 3px 14px #51336126;cursor:pointer}
+.page-scroll-button[hidden],html.invitation-closed .page-scroll-button{display:none}
+.page-scroll-button svg{width:24px;height:24px;transition:transform .2s}
+.page-scroll-button[data-direction="up"] svg{transform:rotate(180deg)}
+@media(max-width:800px){section{padding-block:36px}section.invitation{padding-top:8px}footer{padding-top:24px}.invitation-intro.invitation-welcome{font-size:15px;letter-spacing:.04em}.details-grid{gap:20px}}
+@media(prefers-reduced-motion:reduce){.page-scroll-button svg{transition:none}}
 </style></head>
 <body>
 <audio id="envelope-voice" src="assets/voice-original-final.mp3" preload="auto"></audio>
@@ -598,12 +623,16 @@ footer{padding-top:60px}
     </button>
   </div>
 </div>
+
+<button class="page-scroll-button" type="button" aria-label="Scroll down" hidden>
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
 <div id="wedding-invitation">
 
 <div class="floral-cap floral-cap-bottom" aria-hidden="true"></div>
 
 
-<header class="hero" id="top" tabindex="-1"><video muted loop playsinline preload="auto" poster="assets/hand-ring-poster.jpg" aria-hidden="true"><source src="assets/hand-ring.mp4" type="video/mp4"></video><button class="hero-play" type="button" hidden data-ro="Redă videoclipul">Play video</button></header>
+<header class="hero" id="top" tabindex="-1"><video muted loop playsinline preload="auto" poster="assets/hand-ring-poster.jpg" aria-hidden="true"><source src="assets/hand-ring.mp4" type="video/mp4"></video><button class="hero-play" type="button" hidden data-ro="Redă videoclipul">Play video</button></header><div class="invitation-top-banner" aria-hidden="true"><img src="assets/floral-top.webp" alt="" width="1122" height="490"></div>
 <section class="invitation" id="couple"><div class="wrap center invitation-copy">
 <p class="invitation-intro" data-ro="Cu multă bucurie, noi,">With great joy, we,</p>
 <h1 class="invitation-names"><span>Iana</span><span class="invitation-amp">&amp;</span><span>Nicolae</span></h1>
@@ -611,13 +640,13 @@ footer{padding-top:60px}
 <p class="invitation-intro" data-ro="Alături de nașii">Together with our wedding godparents</p>
 <h2 class="godparent-names"><span>Iuliana</span><span class="invitation-amp">&amp;</span><span>Denis</span></h2>
 <div class="invitation-divider" aria-hidden="true"><span>❧</span></div>
-<p class="invitation-intro invitation-welcome" data-ro="Vă invităm să sărbătorim împreună">Invite you to celebrate with us</p>
+<p class="invitation-intro invitation-welcome" data-ro="Vă invităm să ne fiți alături la primul bal al sezonului, unde vom celebra iubirea și vom deschide împreună un nou capitol al poveștii noastre.">Join us for the first ball of the season, where we will celebrate love and begin a new chapter of our story together.</p>
 <dl class="invitation-facts">
 <div><dt data-ro="Data:">Date:</dt><dd><time datetime="2027-06-12T17:00:00+03:00">12.06.2027</time></dd></div>
 <div><dt data-ro="Ora:">Time:</dt><dd>17:00</dd></div>
 </dl>
 <div class="invitation-divider" aria-hidden="true"><span>❧</span></div>
-<a class="hero-cta" href="#rsvp" data-ro="Sărbătorește cu noi">Join the celebration</a>
+
 </div></section>
 <section class="location" id="location"><div class="wrap center">
 <div class="kicker" data-ro="Ne întâlnim aici">Join us here</div>
@@ -627,9 +656,12 @@ footer{padding-top:60px}
 <div class="map-buttons">
 <a class="button" href="https://maps.app.goo.gl/kFrUyxa8bAiAXk1V7" target="_blank" rel="noopener"><img src="assets/google-maps-icon.png" alt="" width="32" height="32"><span>Google Maps ↗</span></a>
 <a class="button" href="https://waze.com/ul?ll=45.9423125%2C28.2064375&amp;navigate=yes" target="_blank" rel="noopener"><img src="assets/waze-icon.png" alt="" width="32" height="32"><span>Waze ↗</span></a>
-</div></div></section>
-<section class="countdown-section" id="countdown"><div class="wrap center"><div class="kicker" data-ro="Rezervați data">Save the date</div><h2 data-ro="Numărăm clipele până la nuntă">Counting down to our day</h2><time datetime="2027-06-12"><span data-ro="12 iunie 2027">12 June 2027</span></time><div class="countdown" role="timer"><div><strong id="countdown-days">00</strong><span data-ro="Zile">Days</span></div><div><strong id="countdown-hours">00</strong><span data-ro="Ore">Hours</span></div><div><strong id="countdown-minutes">00</strong><span data-ro="Minute">Minutes</span></div><div><strong id="countdown-seconds">00</strong><span data-ro="Secunde">Seconds</span></div></div><p class="lead" data-ro="Green Village · Republica Moldova">Green Village · Republic of Moldova</p></div></section>
-<section class="good-to-know" id="details"><div class="wrap"><h2 class="center" data-ro="Bine de știut">Good to know</h2><div class="details-grid"><article><div class="kicker" data-ro="Tematică și stil vestimentar">Theme & dress code</div><h3 data-ro="Un strop de romantism Bridgerton">A little Bridgerton romance</h3><p data-ro="Siluete romantice, croieli rafinate și detalii delicate. Inspirați-vă din Bridgerton și interpretați stilul în felul vostru.">Romantic silhouettes, refined tailoring and delicate details. Take inspiration from Bridgerton and make it your own.</p><p data-ro="Ivoarul, rozul pudrat, lilaul, albastrul pastel și auriul antichizat dau tonul sărbătorii noastre.">Ivory, blush, lilac, powder blue and antique gold set the mood for our celebration.</p></article><article><div class="kicker" data-ro="Cadouri">Gifts</div><h3 data-ro="Cărți, vin și amintiri împreună">Books, wine & shared memories</h3><p data-ro="Prezența voastră este darul nostru preferat. Dacă doriți să ne aduceți o mică atenție, În locul buchetelor, ne-ar bucura o carte sau o sticlă de vin/prosecco.">Your presence is our favourite gift. If you would like to bring a little something, we would love a book or a bottle of wine/prosecco in place of bouquets.</p></article></div></div></section>
+</div>
+<a class="hero-cta" href="#rsvp" data-ro="Sărbătorește cu noi">Join the celebration</a></div></section>
+<section class="countdown-section" id="countdown"><div class="wrap center"><div class="kicker" data-ro="Rezervați data">Save the date</div><h2 data-ro="Numărăm clipele până la nuntă">Counting down to our day</h2><time datetime="2027-06-12"><span data-ro="12 iunie 2027">12 June 2027</span></time><div class="countdown" role="timer"><div><strong id="countdown-days">00</strong><span data-ro="Zile">Days</span></div><div><strong id="countdown-hours">00</strong><span data-ro="Ore">Hours</span></div><div><strong id="countdown-minutes">00</strong><span data-ro="Minute">Minutes</span></div><div><strong id="countdown-seconds">00</strong><span data-ro="Secunde">Seconds</span></div></div></div></section>
+<section class="good-to-know" id="details"><div class="wrap"><h2 class="center" data-ro="Un strop de inspirație!">A touch of inspiration!</h2><div class="details-grid"><article><div class="kicker" data-ro="Tematică și stil vestimentar">Theme & dress code</div><h3 data-ro="Un strop de romantism Bridgerton">A little Bridgerton romance</h3><p data-ro="Siluete romantice, croieli rafinate și detalii delicate. Inspirați-vă din Bridgerton și interpretați stilul în felul vostru.">Romantic silhouettes, refined tailoring and delicate details. Take inspiration from Bridgerton and make it your own.</p><p data-ro="Ivoarul, rozul pudrat, lilaul, albastrul pastel și auriul antichizat dau tonul sărbătorii noastre.">Ivory, blush, lilac, powder blue and antique gold set the mood for our celebration.</p></article><article><div class="kicker" data-ro="Cadouri">Gifts</div><h3 data-ro="Cărți, vin și amintiri împreună">Books, wine & shared memories</h3><p data-ro="Prezența voastră este cel mai frumos dar pe care ni-l putem dori!">Your presence is the most beautiful gift we could wish for!</p>
+<p data-ro="Pentru că florile sunt minunate, dar frumusețea lor se ofilește, ne-ar plăcea să păstrăm în timp amintiri și lucruri cu poveste. Astfel, în locul florilor, ne-ar bucura o carte pe care să o citim cu drag sau o sticlă de vin ori prosecco, pe care să o savurăm împreună, amintindu-ne de această zi specială.">Flowers are wonderful, but their beauty fades. We would love to keep memories and things with a story that last. So, in place of flowers, we would be delighted with a book to treasure or a bottle of wine or prosecco to enjoy together as we remember this special day.</p>
+<p data-ro="Vă mulțumim că faceți parte din povestea noastră! ❤️">Thank you for being part of our story! ❤️</p></article></div></div></section>
 <section class="gallery" id="gallery"><div class="wrap center"><div class="kicker" data-ro="Amintiri">Memories</div><h2 data-ro="Galeria noastră">Our gallery</h2><p class="lead" data-ro="O colecție de momente de dinaintea nunții, din ziua ei și de după.">A collection of moments before, during and after the day.</p><div class="gallery-grid"><figure class="gallery-shot"><button class="gallery-open" type="button" data-media-type="video" data-media-src="assets/proposal_short_video.mp4" aria-label="Open video 1" data-ro-label="Deschide videoclipul 1"><img src="assets/proposal-poster.jpg" width="960" height="1706" alt="A memory from our life together" loading="lazy" decoding="async"><svg class="gallery-video-badge" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 11 37 24 17 37Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button></figure>
 <figure class="gallery-shot"><button class="gallery-open" type="button" data-media-type="image" data-media-src="assets/gallery_image1.jpg" aria-label="Open photo 2" data-ro-label="Deschide fotografia 2"><img src="assets/gallery_image1.jpg" width="1068" height="1600" alt="A memory from our life together" loading="lazy" decoding="async"></button></figure>
 <figure class="gallery-shot"><button class="gallery-open" type="button" data-media-type="image" data-media-src="assets/gallery_image2.jpg" aria-label="Open photo 3" data-ro-label="Deschide fotografia 3"><img src="assets/gallery_image2.jpg" width="1280" height="1600" alt="A memory from our life together" loading="lazy" decoding="async"></button></figure>
@@ -654,7 +686,13 @@ footer{padding-top:60px}
       <label for="kid-count"><span data-ro="Copii">Kids</span><select id="kid-count" name="kids"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label>
     </div>
     <div id="adult-names"></div>
-    <label for="attendance-note"><span data-ro="Avem cateva recomandari pentru cazare. In cazul in care aveti nevoie, lasati-ne un mesaj aici, sau la numerele de telefon +40756342658 (Iana), +40723042634 (Nicolae)">We have a few accommodation recommendations. If you need them, leave us a message here or call +40756342658 (Iana), +40723042634 (Nicolae)</span><textarea id="attendance-note" name="note" rows="4" maxlength="5000"></textarea></label>
+    <label for="attendance-note"><span class="accommodation-label" data-ro="Avem câteva recomandări pentru cazare.
+În cazul în care aveți nevoie, lașați-ne un mesaj aici, sau la numerele de telefon:
++40756342658 (Iana)
++40723042634 (Nicolae)">We have a few accommodation recommendations.
+If you need them, leave us a message here or contact us at:
++40756342658 (Iana)
++40723042634 (Nicolae)</span><textarea id="attendance-note" name="note" rows="4" maxlength="5000"></textarea></label>
     <div class="attendance-actions">
       <button class="button" type="submit" name="response" value="attending"><span data-ro="Confirmă prezența">Confirm attendance</span></button>
       <button class="button decline-button" type="submit" name="response" value="declined" formnovalidate><span data-ro="Din păcate, nu pot participa">Unfortunately, I can't attend</span></button>
@@ -1023,6 +1061,35 @@ namesContainer.addEventListener('input', event => {
   if (event.target instanceof HTMLInputElement) event.target.setCustomValidity('');
 });
 attendanceThanks.querySelector('.thanks-close').addEventListener('click', () => attendanceThanks.close());
+
+
+const pageScrollButton = document.querySelector('.page-scroll-button');
+function syncPageScrollButton() {
+  const viewportHeight = window.innerHeight;
+  const maximumScroll = Math.max(0, document.documentElement.scrollHeight - viewportHeight);
+  const atBottom = window.scrollY >= maximumScroll - 24;
+  pageScrollButton.dataset.direction = atBottom ? 'up' : 'down';
+  pageScrollButton.setAttribute('aria-label', document.documentElement.lang === 'ro'
+    ? (atBottom ? 'Înapoi sus' : 'Derulează în jos')
+    : (atBottom ? 'Back to top' : 'Scroll down'));
+  pageScrollButton.hidden = maximumScroll < 32 || Boolean(document.querySelector('dialog[open]'));
+}
+pageScrollButton.addEventListener('click', () => {
+  const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+  if (pageScrollButton.dataset.direction === 'up') {
+    window.scrollTo({ top: 0, behavior });
+  } else {
+    window.scrollBy({ top: window.innerHeight * 0.65, behavior });
+  }
+});
+window.addEventListener('scroll', syncPageScrollButton, { passive: true });
+window.addEventListener('resize', syncPageScrollButton);
+window.addEventListener('load', syncPageScrollButton);
+new MutationObserver(syncPageScrollButton).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+for (const dialog of document.querySelectorAll('dialog')) {
+  new MutationObserver(syncPageScrollButton).observe(dialog, { attributes: true, attributeFilter: ['open'] });
+}
+syncPageScrollButton();
 
 const voiceTrack = document.getElementById('envelope-voice');
 const themeTrack = document.getElementById('background-theme');
