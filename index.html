@@ -512,6 +512,28 @@ footer{padding-top:60px}
 }
 
 #wedding-invitation>.hero{position:relative;z-index:4}
+
+.hero{height:auto;min-height:0}
+.invitation-copy{max-width:900px}
+.invitation-intro{font:500 clamp(15px,2.3vw,24px)/1.6 "Cormorant Garamond",serif;letter-spacing:.09em;text-transform:uppercase;color:var(--plum);margin:0}
+.invitation .invitation-names,.invitation .godparent-names{display:flex;align-items:center;justify-content:center;gap:.08em;flex-wrap:wrap;font:400 clamp(64px,9vw,120px)/1.15 Italianno,cursive;color:var(--plum);margin:20px 0}
+.invitation .godparent-names{font-size:clamp(60px,8.5vw,112px)}
+.invitation-amp{color:var(--gold);font-size:.8em}
+.invitation-divider{display:flex;align-items:center;gap:12px;width:65%;max-width:480px;margin:25px auto;color:var(--gold)}
+.invitation-divider::before,.invitation-divider::after{content:"";height:1px;background:var(--gold);flex:1}
+.invitation-divider span{font-size:30px;line-height:1}
+.invitation-welcome{margin-top:30px}
+.invitation .invitation-facts{gap:20px;margin:32px 0}
+.invitation .invitation-facts>div{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:14px}
+.invitation .invitation-facts dt{margin:0;font:600 clamp(17px,2.6vw,27px) "Cormorant Garamond";letter-spacing:.1em;color:var(--gold);text-transform:uppercase}
+.invitation .invitation-facts dd{font:500 clamp(32px,5vw,56px)/1.2 "Cormorant Garamond";color:var(--plum)}
+.invitation .hero-cta{margin-top:20px}
+@media(max-width:800px){
+  .hero{min-height:0}
+  .invitation .invitation-names{font-size:clamp(44px,12.5vw,76px)}
+  .invitation .godparent-names{font-size:clamp(42px,12vw,72px)}
+  .invitation-divider{width:80%}
+}
 </style></head>
 <body>
 <audio id="envelope-voice" src="assets/voice-original-final.mp3" preload="auto"></audio>
@@ -549,19 +571,22 @@ footer{padding-top:60px}
 <div class="floral-cap floral-cap-bottom" aria-hidden="true"></div>
 
 
-<header class="hero" id="top" tabindex="-1"><video muted loop playsinline preload="auto" poster="assets/hand-ring-poster.jpg" aria-hidden="true"><source src="assets/hand-ring.mp4" type="video/mp4"></video><div class="hero-content"><div class="eyebrow" data-ro="O ocazie de sărbătoare">A most delightful occasion</div><div class="hero-script" data-ro="ne căsătorim">we are getting married</div><h1 class="hero-names">Nicolae &amp; Iana</h1><div class="hero-date" data-ro="12 iunie 2027 · Republica Moldova">12 June 2027 · Republic of Moldova</div><a class="hero-cta" href="#rsvp" data-ro="Sărbătorește cu noi">Join the celebration</a></div><a class="scroll" href="#couple" data-ro="Descoperă ↓">Discover ↓</a><button class="hero-play" type="button" hidden data-ro="Redă videoclipul">Play video</button></header>
+<header class="hero" id="top" tabindex="-1"><video muted loop playsinline preload="auto" poster="assets/hand-ring-poster.jpg" aria-hidden="true"><source src="assets/hand-ring.mp4" type="video/mp4"></video><a class="scroll" href="#couple" data-ro="Descoperă ↓">Discover ↓</a><button class="hero-play" type="button" hidden data-ro="Redă videoclipul">Play video</button></header>
 <section class="invitation" id="couple"><div class="wrap center invitation-copy">
-<div class="kicker" data-ro="Cu multă bucurie, noi">With great joy, we</div>
-<h2 class="invitation-names">Iana &amp; Nicolae</h2>
-<p class="kicker" data-ro="Alături de nașii noștri">Together with our wedding godparents</p>
-<h3 class="godparent-names">Iuliana &amp; Denis</h3>
-<div class="ornament" aria-hidden="true">✦</div>
-<p class="lead" data-ro="Vă invităm să sărbătorim împreună nunta noastră">Invite you to celebrate our wedding with us</p>
+<p class="invitation-intro" data-ro="Cu multă bucurie, noi,">With great joy, we,</p>
+<h1 class="invitation-names"><span>Iana</span><span class="invitation-amp">&amp;</span><span>Nicolae</span></h1>
+<div class="invitation-divider" aria-hidden="true"><span>❧</span></div>
+<p class="invitation-intro" data-ro="Alături de nașii">Together with our wedding godparents</p>
+<h2 class="godparent-names"><span>Iuliana</span><span class="invitation-amp">&amp;</span><span>Denis</span></h2>
+<div class="invitation-divider" aria-hidden="true"><span>❧</span></div>
+<p class="invitation-intro invitation-welcome" data-ro="Vă invităm să sărbătorim împreună">Invite you to celebrate with us</p>
 <dl class="invitation-facts">
-<div><dt data-ro="Data">Date</dt><dd><time datetime="2027-06-12T17:00:00+03:00"><span data-ro="12 iunie 2027">12 June 2027</span></time></dd></div>
-<div><dt data-ro="Locația">Venue</dt><dd>Green Village, Roșu, Cahul</dd></div>
-<div><dt data-ro="Ora">Time</dt><dd>17:00</dd></div>
-</dl></div></section>
+<div><dt data-ro="Data:">Date:</dt><dd><time datetime="2027-06-12T17:00:00+03:00">12.06.2027</time></dd></div>
+<div><dt data-ro="Ora:">Time:</dt><dd>17:00</dd></div>
+</dl>
+<div class="invitation-divider" aria-hidden="true"><span>❧</span></div>
+<a class="hero-cta" href="#rsvp" data-ro="Sărbătorește cu noi">Join the celebration</a>
+</div></section>
 <section class="location" id="location"><div class="wrap center">
 <div class="kicker" data-ro="Ne întâlnim aici">Join us here</div>
 <h2 data-ro="Locația">The location</h2>
