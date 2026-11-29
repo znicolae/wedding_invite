@@ -534,6 +534,27 @@ footer{padding-top:60px}
   .invitation .godparent-names{font-size:clamp(42px,12vw,72px)}
   .invitation-divider{width:80%}
 }
+
+.rsvp{background:var(--ivory)}
+.rsvp-box{max-width:1120px;padding:0;border:0;background:transparent}
+.rsvp-box h2{font:400 clamp(52px,7vw,96px)/1.2 Italianno,cursive;color:var(--gold);margin:0 0 40px}
+.rsvp .rsvp-deadline{font-size:clamp(16px,2vw,22px);color:var(--muted);margin:0 0 48px}
+.attendance-fields{margin-top:0}
+.attendance-counts{gap:28px}
+.attendance-fields label{font-size:16px;margin-bottom:26px}
+.attendance-fields label>span{margin-bottom:12px}
+.attendance-fields input,.attendance-fields select{min-height:58px;padding:14px 18px;border-color:#dfcbb4}
+.attendance-fields textarea{min-height:150px;padding:14px 18px;border-color:#dfcbb4}
+.attendance-actions{gap:14px;margin-top:30px}
+.attendance-actions .button{min-height:58px;padding:14px 20px}
+@media(max-width:800px){
+  .rsvp-box{padding:0}
+  .rsvp-box h2{font-size:clamp(46px,10vw,70px);margin-bottom:28px}
+  .rsvp .rsvp-deadline{margin-bottom:32px}
+  .attendance-counts{gap:16px}
+  .attendance-fields label{font-size:14px}
+  .attendance-fields input,.attendance-fields select{padding:12px;min-height:50px}
+}
 </style></head>
 <body>
 <audio id="envelope-voice" src="assets/voice-original-final.mp3" preload="auto"></audio>
@@ -571,7 +592,7 @@ footer{padding-top:60px}
 <div class="floral-cap floral-cap-bottom" aria-hidden="true"></div>
 
 
-<header class="hero" id="top" tabindex="-1"><video muted loop playsinline preload="auto" poster="assets/hand-ring-poster.jpg" aria-hidden="true"><source src="assets/hand-ring.mp4" type="video/mp4"></video><a class="scroll" href="#couple" data-ro="Descoperă ↓">Discover ↓</a><button class="hero-play" type="button" hidden data-ro="Redă videoclipul">Play video</button></header>
+<header class="hero" id="top" tabindex="-1"><video muted loop playsinline preload="auto" poster="assets/hand-ring-poster.jpg" aria-hidden="true"><source src="assets/hand-ring.mp4" type="video/mp4"></video><button class="hero-play" type="button" hidden data-ro="Redă videoclipul">Play video</button></header>
 <section class="invitation" id="couple"><div class="wrap center invitation-copy">
 <p class="invitation-intro" data-ro="Cu multă bucurie, noi,">With great joy, we,</p>
 <h1 class="invitation-names"><span>Iana</span><span class="invitation-amp">&amp;</span><span>Nicolae</span></h1>
@@ -610,7 +631,7 @@ footer{padding-top:60px}
 <figure class="gallery-shot"><button class="gallery-open" type="button" aria-label="Open photo 9" data-ro-label="Deschide fotografia 9"><img src="assets/gallery_image9.jpg" width="1066" height="1600" alt="A memory from our life together, photo 9" loading="lazy" decoding="async"></button></figure>
 <figure class="gallery-shot"><button class="gallery-open" type="button" aria-label="Open photo 10" data-ro-label="Deschide fotografia 10"><img src="assets/gallery_image10.jpg" width="900" height="1600" alt="Our marriage proposal at sunset" loading="lazy" decoding="async"></button></figure>
 </div></div></section>
-<section class="rsvp" id="rsvp"><div class="wrap"><div class="rsvp-box"><div class="script" data-ro="Vă rugăm să răspundeți">Kindly reply</div><h2 data-ro="Veți fi alături de noi?">Will you join us?</h2><p data-ro="Spuneți-ne dacă ne veți fi alături si câte persoane vor participa.">Let us know whether you can join us and how many guests will attend.</p>
+<section class="rsvp" id="rsvp"><div class="wrap"><div class="rsvp-box"><h2 data-ro="Veți fi alături de noi?">Will you join us?</h2><p class="rsvp-deadline" data-ro="Vă rugăm să confirmați până la 1 mai 2027">Please confirm by 1 May 2027</p>
 <form id="attendance-form">
   <fieldset class="attendance-fields">
     <div class="attendance-counts">
@@ -618,7 +639,7 @@ footer{padding-top:60px}
       <label for="kid-count"><span data-ro="Copii">Kids</span><select id="kid-count" name="kids"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label>
     </div>
     <div id="adult-names"></div>
-    <label for="attendance-note"><span data-ro="Mai doriți să ne spuneți ceva?">Anything else you would like to tell us?</span><textarea id="attendance-note" name="note" rows="4" maxlength="5000"></textarea></label>
+    <label for="attendance-note"><span data-ro="Avem cateva recomandari pentru cazare. In cazul in care aveti nevoie, lasati-ne un mesaj aici, sau la numerele de telefon +40756342658 (Iana), +40723042634 (Nicolae)">We have a few accommodation recommendations. If you need them, leave us a message here or call +40756342658 (Iana), +40723042634 (Nicolae)</span><textarea id="attendance-note" name="note" rows="4" maxlength="5000"></textarea></label>
     <div class="attendance-actions">
       <button class="button" type="submit" name="response" value="attending"><span data-ro="Confirmă prezența">Confirm attendance</span></button>
       <button class="button decline-button" type="submit" name="response" value="declined" formnovalidate><span data-ro="Din păcate, nu pot participa">Unfortunately, I can't attend</span></button>
