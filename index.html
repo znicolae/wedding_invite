@@ -555,6 +555,17 @@ footer{padding-top:60px}
   .attendance-fields label{font-size:14px}
   .attendance-fields input,.attendance-fields select{padding:12px;min-height:50px}
 }
+
+.gallery-open{position:relative}
+.gallery-video-badge{position:absolute;top:50%;left:50%;width:clamp(38px,5vw,64px);height:auto;transform:translate(-50%,-50%);color:white;opacity:.65;filter:drop-shadow(0 1px 3px #0009);pointer-events:none}
+.gallery-viewer{padding-bottom:100px}
+.gallery-viewer .viewer-media{grid-column:2;grid-row:1;display:grid;place-items:center;min-width:0;min-height:0;width:100%;height:100%;touch-action:pan-y pinch-zoom}
+.gallery-viewer .viewer-media .viewer-image,.gallery-viewer .viewer-video{grid-column:1;grid-row:1;width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 164px);min-width:0;min-height:0;object-fit:contain;border:clamp(8px,1.2vw,16px) solid #F9F2E8;border-radius:5px;box-shadow:0 8px 28px #5133612b;touch-action:pan-y pinch-zoom}
+.gallery-viewer [hidden],.gallery-video-controls[hidden]{display:none!important}
+.gallery-video-controls{position:absolute;bottom:46px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;width:min(580px,calc(100% - 36px));padding:4px 12px;border-radius:5px;background:#F9F2E8f5;box-sizing:border-box}
+.gallery-video-controls button{font:500 13px "DM Sans";padding:8px 12px;min-height:44px}
+.gallery-video-controls input{flex:1;min-width:0;min-height:44px;accent-color:var(--plum)}
+@media(max-width:800px){.gallery-viewer{padding-bottom:100px}}
 </style></head>
 <body>
 <audio id="envelope-voice" src="assets/voice-original-final.mp3" preload="auto"></audio>
@@ -619,18 +630,22 @@ footer{padding-top:60px}
 </div></div></section>
 <section class="countdown-section" id="countdown"><div class="wrap center"><div class="kicker" data-ro="Rezervați data">Save the date</div><h2 data-ro="Numărăm clipele până la nuntă">Counting down to our day</h2><time datetime="2027-06-12"><span data-ro="12 iunie 2027">12 June 2027</span></time><div class="countdown" role="timer"><div><strong id="countdown-days">00</strong><span data-ro="Zile">Days</span></div><div><strong id="countdown-hours">00</strong><span data-ro="Ore">Hours</span></div><div><strong id="countdown-minutes">00</strong><span data-ro="Minute">Minutes</span></div><div><strong id="countdown-seconds">00</strong><span data-ro="Secunde">Seconds</span></div></div><p class="lead" data-ro="Green Village · Republica Moldova">Green Village · Republic of Moldova</p></div></section>
 <section class="good-to-know" id="details"><div class="wrap"><h2 class="center" data-ro="Bine de știut">Good to know</h2><div class="details-grid"><article><div class="kicker" data-ro="Tematică și stil vestimentar">Theme & dress code</div><h3 data-ro="Un strop de romantism Bridgerton">A little Bridgerton romance</h3><p data-ro="Siluete romantice, croieli rafinate și detalii delicate. Inspirați-vă din Bridgerton și interpretați stilul în felul vostru.">Romantic silhouettes, refined tailoring and delicate details. Take inspiration from Bridgerton and make it your own.</p><p data-ro="Ivoarul, rozul pudrat, lilaul, albastrul pastel și auriul antichizat dau tonul sărbătorii noastre.">Ivory, blush, lilac, powder blue and antique gold set the mood for our celebration.</p></article><article><div class="kicker" data-ro="Cadouri">Gifts</div><h3 data-ro="Cărți, vin și amintiri împreună">Books, wine & shared memories</h3><p data-ro="Prezența voastră este darul nostru preferat. Dacă doriți să ne aduceți o mică atenție, În locul buchetelor, ne-ar bucura o carte sau o sticlă de vin/prosecco.">Your presence is our favourite gift. If you would like to bring a little something, we would love a book or a bottle of wine/prosecco in place of bouquets.</p></article></div></div></section>
-<section class="gallery" id="gallery"><div class="wrap center"><div class="kicker" data-ro="Amintiri">Memories</div><h2 data-ro="Galeria noastră">Our gallery</h2><p class="lead" data-ro="O colecție de momente de dinaintea nunții, din ziua ei și de după.">A collection of moments before, during and after the day.</p><div class="gallery-grid">
-<figure class="gallery-shot"><button class="gallery-open" type="button" aria-label="Open photo 1" data-ro-label="Deschide fotografia 1"><img src="assets/gallery_image1.jpg" width="1200" height="1600" alt="A memory from our life together, photo 1" loading="lazy" decoding="async"></button></figure>
-<figure class="gallery-shot"><button class="gallery-open" type="button" aria-label="Open photo 2" data-ro-label="Deschide fotografia 2"><img src="assets/gallery_image2.jpg" width="1068" height="1600" alt="A memory from our life together, photo 2" loading="lazy" decoding="async"></button></figure>
-<figure class="gallery-shot"><button class="gallery-open" type="button" aria-label="Open photo 3" data-ro-label="Deschide fotografia 3"><img src="assets/gallery_image3.jpg" width="1200" height="1600" alt="A memory from our life together, photo 3" loading="lazy" decoding="async"></button></figure>
-<figure class="gallery-shot"><button class="gallery-open" type="button" aria-label="Open photo 4" data-ro-label="Deschide fotografia 4"><img src="assets/gallery_image4.jpg" width="1200" height="1600" alt="A memory from our life together, photo 4" loading="lazy" decoding="async"></button></figure>
-<figure class="gallery-shot"><button class="gallery-open" type="button" aria-label="Open photo 5" data-ro-label="Deschide fotografia 5"><img src="assets/gallery_image5.jpg" width="1200" height="1600" alt="A memory from our life together, photo 5" loading="lazy" decoding="async"></button></figure>
-<figure class="gallery-shot"><button class="gallery-open" type="button" aria-label="Open photo 6" data-ro-label="Deschide fotografia 6"><img src="assets/gallery_image6.jpg" width="1200" height="1600" alt="A memory from our life together, photo 6" loading="lazy" decoding="async"></button></figure>
-<figure class="gallery-shot"><button class="gallery-open" type="button" aria-label="Open photo 7" data-ro-label="Deschide fotografia 7"><img src="assets/gallery_image7.jpg" width="1280" height="1600" alt="A memory from our life together, photo 7" loading="lazy" decoding="async"></button></figure>
-<figure class="gallery-shot"><button class="gallery-open" type="button" aria-label="Open photo 8" data-ro-label="Deschide fotografia 8"><img src="assets/gallery_image8.jpg" width="1200" height="1600" alt="A memory from our life together, photo 8" loading="lazy" decoding="async"></button></figure>
-<figure class="gallery-shot"><button class="gallery-open" type="button" aria-label="Open photo 9" data-ro-label="Deschide fotografia 9"><img src="assets/gallery_image9.jpg" width="1066" height="1600" alt="A memory from our life together, photo 9" loading="lazy" decoding="async"></button></figure>
-<figure class="gallery-shot"><button class="gallery-open" type="button" aria-label="Open photo 10" data-ro-label="Deschide fotografia 10"><img src="assets/gallery_image10.jpg" width="900" height="1600" alt="Our marriage proposal at sunset" loading="lazy" decoding="async"></button></figure>
-</div></div></section>
+<section class="gallery" id="gallery"><div class="wrap center"><div class="kicker" data-ro="Amintiri">Memories</div><h2 data-ro="Galeria noastră">Our gallery</h2><p class="lead" data-ro="O colecție de momente de dinaintea nunții, din ziua ei și de după.">A collection of moments before, during and after the day.</p><div class="gallery-grid"><figure class="gallery-shot"><button class="gallery-open" type="button" data-media-type="video" data-media-src="assets/proposal_short_video.mp4" aria-label="Open video 1" data-ro-label="Deschide videoclipul 1"><img src="assets/proposal-poster.jpg" width="960" height="540" alt="A memory from our life together" loading="lazy" decoding="async"><svg class="gallery-video-badge" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 11 37 24 17 37Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button></figure>
+<figure class="gallery-shot"><button class="gallery-open" type="button" data-media-type="image" data-media-src="assets/gallery_image1.jpg" aria-label="Open photo 2" data-ro-label="Deschide fotografia 2"><img src="assets/gallery_image1.jpg" width="1068" height="1600" alt="A memory from our life together" loading="lazy" decoding="async"></button></figure>
+<figure class="gallery-shot"><button class="gallery-open" type="button" data-media-type="image" data-media-src="assets/gallery_image2.jpg" aria-label="Open photo 3" data-ro-label="Deschide fotografia 3"><img src="assets/gallery_image2.jpg" width="1280" height="1600" alt="A memory from our life together" loading="lazy" decoding="async"></button></figure>
+<figure class="gallery-shot"><button class="gallery-open" type="button" data-media-type="image" data-media-src="assets/gallery_image3.jpg" aria-label="Open photo 4" data-ro-label="Deschide fotografia 4"><img src="assets/gallery_image3.jpg" width="1281" height="1600" alt="A memory from our life together" loading="lazy" decoding="async"></button></figure>
+<figure class="gallery-shot"><button class="gallery-open" type="button" data-media-type="image" data-media-src="assets/gallery_image4.jpg" aria-label="Open photo 5" data-ro-label="Deschide fotografia 5"><img src="assets/gallery_image4.jpg" width="1200" height="1600" alt="A memory from our life together" loading="lazy" decoding="async"></button></figure>
+<figure class="gallery-shot"><button class="gallery-open" type="button" data-media-type="image" data-media-src="assets/gallery_image5.jpg" aria-label="Open photo 6" data-ro-label="Deschide fotografia 6"><img src="assets/gallery_image5.jpg" width="1200" height="1600" alt="A memory from our life together" loading="lazy" decoding="async"></button></figure>
+<figure class="gallery-shot"><button class="gallery-open" type="button" data-media-type="image" data-media-src="assets/gallery_image6.jpg" aria-label="Open photo 7" data-ro-label="Deschide fotografia 7"><img src="assets/gallery_image6.jpg" width="1200" height="1600" alt="A memory from our life together" loading="lazy" decoding="async"></button></figure>
+<figure class="gallery-shot"><button class="gallery-open" type="button" data-media-type="video" data-media-src="assets/gallery_video2.mp4" aria-label="Open video 8" data-ro-label="Deschide videoclipul 8"><img src="assets/video2-poster.jpg" width="960" height="540" alt="A memory from our life together" loading="lazy" decoding="async"><svg class="gallery-video-badge" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 11 37 24 17 37Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button></figure>
+<figure class="gallery-shot"><button class="gallery-open" type="button" data-media-type="image" data-media-src="assets/gallery_image7.jpg" aria-label="Open photo 9" data-ro-label="Deschide fotografia 9"><img src="assets/gallery_image7.jpg" width="1200" height="1600" alt="A memory from our life together" loading="lazy" decoding="async"></button></figure>
+<figure class="gallery-shot"><button class="gallery-open" type="button" data-media-type="image" data-media-src="assets/gallery_image8.jpg" aria-label="Open photo 10" data-ro-label="Deschide fotografia 10"><img src="assets/gallery_image8.jpg" width="1200" height="1600" alt="A memory from our life together" loading="lazy" decoding="async"></button></figure>
+<figure class="gallery-shot"><button class="gallery-open" type="button" data-media-type="image" data-media-src="assets/gallery_image9.jpg" aria-label="Open photo 11" data-ro-label="Deschide fotografia 11"><img src="assets/gallery_image9.jpg" width="1066" height="1600" alt="A memory from our life together" loading="lazy" decoding="async"></button></figure>
+<figure class="gallery-shot"><button class="gallery-open" type="button" data-media-type="image" data-media-src="assets/gallery_image10.jpg" aria-label="Open photo 12" data-ro-label="Deschide fotografia 12"><img src="assets/gallery_image10.jpg" width="1400" height="933" alt="A memory from our life together" loading="lazy" decoding="async"></button></figure>
+<figure class="gallery-shot"><button class="gallery-open" type="button" data-media-type="image" data-media-src="assets/gallery_image11.jpg" aria-label="Open photo 13" data-ro-label="Deschide fotografia 13"><img src="assets/gallery_image11.jpg" width="1067" height="1600" alt="A memory from our life together" loading="lazy" decoding="async"></button></figure>
+<figure class="gallery-shot"><button class="gallery-open" type="button" data-media-type="image" data-media-src="assets/gallery_image12.jpg" aria-label="Open photo 14" data-ro-label="Deschide fotografia 14"><img src="assets/gallery_image12.jpg" width="1200" height="1600" alt="A memory from our life together" loading="lazy" decoding="async"></button></figure>
+<figure class="gallery-shot"><button class="gallery-open" type="button" data-media-type="image" data-media-src="assets/gallery_image13.jpg" aria-label="Open photo 15" data-ro-label="Deschide fotografia 15"><img src="assets/gallery_image13.jpg" width="1200" height="1600" alt="A memory from our life together" loading="lazy" decoding="async"></button></figure>
+<figure class="gallery-shot"><button class="gallery-open" type="button" data-media-type="image" data-media-src="assets/gallery_image14.jpg" aria-label="Open photo 16" data-ro-label="Deschide fotografia 16"><img src="assets/gallery_image14.jpg" width="1280" height="1600" alt="A memory from our life together" loading="lazy" decoding="async"></button></figure></div></div></section>
 <section class="rsvp" id="rsvp"><div class="wrap"><div class="rsvp-box"><h2 data-ro="Veți fi alături de noi?">Will you join us?</h2><p class="rsvp-deadline" data-ro="Vă rugăm să confirmați până la 1 mai 2027">Please confirm by 1 May 2027</p>
 <form id="attendance-form">
   <fieldset class="attendance-fields">
@@ -654,7 +669,27 @@ footer{padding-top:60px}
 <dialog class="gallery-viewer" aria-label="Photo gallery" data-ro-label="Galerie foto">
   <button class="viewer-close" type="button" aria-label="Close gallery" data-ro-label="Închide galeria" autofocus>×</button>
   <button class="viewer-previous" type="button" aria-label="Previous photo" data-ro-label="Fotografia precedentă">‹</button>
-  <img class="viewer-image" alt="">
+  <div class="viewer-media"><img class="viewer-image" alt=""><video class="viewer-video" data-gallery-index="0" src="assets/proposal_short_video.mp4" poster="assets/proposal-poster.jpg" muted playsinline preload="none" aria-label="Gallery video" data-ro-label="Videoclip din galerie" hidden></video>
+
+
+
+
+
+
+<video class="viewer-video" data-gallery-index="7" src="assets/gallery_video2.mp4" poster="assets/video2-poster.jpg" muted playsinline preload="none" aria-label="Gallery video" data-ro-label="Videoclip din galerie" hidden></video>
+
+
+
+
+
+
+
+</div>
+<div class="gallery-video-controls" hidden>
+<button class="gallery-video-toggle" type="button"><span class="gallery-video-play" data-ro="Redă">Play</span><span class="gallery-video-pause" data-ro="Pauză" hidden>Pause</span></button>
+<label class="visually-hidden" for="gallery-video-timeline" data-ro="Poziția videoclipului">Video position</label>
+<input id="gallery-video-timeline" type="range" min="0" max="1" value="0" step="0.1">
+</div>
   <button class="viewer-next" type="button" aria-label="Next photo" data-ro-label="Fotografia următoare">›</button>
   <p class="viewer-counter" aria-live="polite"></p>
 </dialog>
@@ -747,52 +782,110 @@ document.addEventListener('click', event => {
 
 
 
+
 const galleryDialog = document.querySelector('.gallery-viewer');
 const galleryOpeners = Array.from(document.querySelectorAll('.gallery-open'));
+const viewerMedia = galleryDialog.querySelector('.viewer-media');
 const viewerImage = galleryDialog.querySelector('.viewer-image');
 const viewerCounter = galleryDialog.querySelector('.viewer-counter');
+const galleryVideos = new Map(Array.from(galleryDialog.querySelectorAll('.viewer-video'), video => [Number(video.dataset.galleryIndex), video]));
+const videoControls = galleryDialog.querySelector('.gallery-video-controls');
+const videoToggle = videoControls.querySelector('button');
+const videoPlayLabel = videoControls.querySelector('.gallery-video-play');
+const videoPauseLabel = videoControls.querySelector('.gallery-video-pause');
+const videoTimeline = document.getElementById('gallery-video-timeline');
+let activeGalleryVideo;
 let galleryIndex = 0;
 let galleryOpener;
+let gallerySwipeStart;
 
+function syncGalleryVideoControls() {
+  const current = activeGalleryVideo;
+  const playing = current && !current.paused && !current.ended;
+  videoPlayLabel.hidden = Boolean(playing);
+  videoPauseLabel.hidden = !playing;
+  const duration = current && Number.isFinite(current.duration) ? current.duration : 0;
+  videoTimeline.max = String(duration || 1);
+  videoTimeline.disabled = duration === 0;
+  videoTimeline.value = String(current?.currentTime || 0);
+}
+for (const video of galleryVideos.values()) {
+  video.muted = true;
+  video.defaultMuted = true;
+  for (const event of ['play', 'pause', 'ended', 'timeupdate', 'loadedmetadata', 'durationchange', 'error']) {
+    video.addEventListener(event, () => {
+      if (video === activeGalleryVideo) syncGalleryVideoControls();
+    });
+  }
+}
+function pauseGalleryVideo() {
+  if (!activeGalleryVideo) return;
+  activeGalleryVideo.pause();
+  activeGalleryVideo.hidden = true;
+  activeGalleryVideo = null;
+}
 function displayGalleryPhoto(index) {
+  pauseGalleryVideo();
   galleryIndex = (index + galleryOpeners.length) % galleryOpeners.length;
-  const source = galleryOpeners[galleryIndex].querySelector('img');
-  viewerImage.src = source.getAttribute('src');
-  viewerImage.alt = source.alt;
+  const opener = galleryOpeners[galleryIndex];
+  const source = opener.querySelector('img');
+  const video = galleryVideos.get(galleryIndex);
+  viewerImage.hidden = Boolean(video);
+  videoControls.hidden = !video;
+  if (video) {
+    activeGalleryVideo = video;
+    video.hidden = false;
+    video.muted = true;
+    syncGalleryVideoControls();
+    // Reuse the same element so returning resumes its stored playback position.
+    video.play().catch(() => {
+      if (video === activeGalleryVideo) syncGalleryVideoControls();
+    });
+  } else {
+    viewerImage.src = opener.dataset.mediaSrc;
+    viewerImage.alt = source.alt;
+  }
   viewerCounter.textContent = (galleryIndex + 1) + ' / ' + galleryOpeners.length;
 }
 for (const [index, opener] of galleryOpeners.entries()) {
   opener.addEventListener('click', () => {
     galleryOpener = opener;
-    displayGalleryPhoto(index);
     galleryDialog.showModal();
     document.documentElement.classList.add('gallery-viewing');
+    displayGalleryPhoto(index);
   });
 }
+videoToggle.addEventListener('click', () => {
+  if (!activeGalleryVideo) return;
+  if (activeGalleryVideo.paused) activeGalleryVideo.play().catch(syncGalleryVideoControls);
+  else activeGalleryVideo.pause();
+});
+videoTimeline.addEventListener('input', () => {
+  if (activeGalleryVideo && Number.isFinite(activeGalleryVideo.duration)) {
+    activeGalleryVideo.currentTime = Number(videoTimeline.value);
+  }
+});
 galleryDialog.querySelector('.viewer-close').addEventListener('click', () => galleryDialog.close());
 galleryDialog.querySelector('.viewer-previous').addEventListener('click', () => displayGalleryPhoto(galleryIndex - 1));
 galleryDialog.querySelector('.viewer-next').addEventListener('click', () => displayGalleryPhoto(galleryIndex + 1));
 galleryDialog.addEventListener('keydown', event => {
+  if (event.target === videoTimeline) return;
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
     event.preventDefault();
     displayGalleryPhoto(galleryIndex + (event.key === 'ArrowRight' ? 1 : -1));
   }
 });
-
-let gallerySwipeStart;
 viewerImage.draggable = false;
-viewerImage.addEventListener('touchstart', event => {
+viewerMedia.addEventListener('touchstart', event => {
   gallerySwipeStart = event.touches.length === 1
     ? { x: event.touches[0].clientX, y: event.touches[0].clientY }
     : null;
 }, { passive: true });
-viewerImage.addEventListener('touchmove', event => {
+viewerMedia.addEventListener('touchmove', event => {
   if (event.touches.length !== 1) gallerySwipeStart = null;
 }, { passive: true });
-viewerImage.addEventListener('touchcancel', () => {
-  gallerySwipeStart = null;
-}, { passive: true });
-viewerImage.addEventListener('touchend', event => {
+viewerMedia.addEventListener('touchcancel', () => { gallerySwipeStart = null; }, { passive: true });
+viewerMedia.addEventListener('touchend', event => {
   if (!gallerySwipeStart || event.touches.length || !event.changedTouches.length) return;
   const deltaX = event.changedTouches[0].clientX - gallerySwipeStart.x;
   const deltaY = event.changedTouches[0].clientY - gallerySwipeStart.y;
@@ -802,11 +895,12 @@ viewerImage.addEventListener('touchend', event => {
   }
 }, { passive: true });
 galleryDialog.addEventListener('close', () => {
+  pauseGalleryVideo();
+  videoControls.hidden = true;
   gallerySwipeStart = null;
   document.documentElement.classList.remove('gallery-viewing');
   galleryOpener?.focus({ preventScroll: true });
 });
-
 
 const attendanceEndpoint = 'https://script.google.com/macros/s/AKfycbyTkaRIdno2nY5Nk3VFCzseKc-9hHvH1P0TG6713Oj9QldOsfXNvCnTZD8mDqHMIcVjoA/exec';
 const attendanceForm = document.getElementById('attendance-form');
